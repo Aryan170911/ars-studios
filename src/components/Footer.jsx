@@ -14,7 +14,7 @@ export default function Footer() {
             <Icon name="rocket" className="h-7 w-7" />
           </span>
 
-          <h2 className="max-w-[16ch] font-display text-display-mobile font-bold leading-tight tracking-tight text-on-primary md:text-headline-lg">
+          <h2 className="max-w-[16ch] font-display text-display-mobile font-bold leading-tight tracking-tight text-balance text-on-primary md:text-headline-lg">
             Let's Talk — Apne Business ka Free Demo Banwaiye
           </h2>
 
@@ -63,14 +63,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom strip */}
-        <div className="mt-space-xl flex flex-col gap-space-sm border-t border-slate-700/50 pt-space-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-space-xl flex flex-col gap-space-sm border-t border-slate-700/50 pb-safe pt-space-md sm:flex-row sm:items-center sm:justify-between">
           <span className="font-display text-headline-md-mobile text-bg-main">ARS Studios</span>
           <p className="max-w-[46ch] text-label-sm text-secondary-fixed-dim">
             Crafting authoritative digital products and conversion architectures with calm
             editorial precision.
           </p>
           <div className="flex items-center gap-4 text-[12px] text-slate-400">
-            <span>© 2025 ARS Studios</span>
+            <span>© {new Date().getFullYear()} ARS Studios</span>
             <a href="#top" className="transition-colors hover:text-bg-main">
               Privacy &amp; Legal
             </a>

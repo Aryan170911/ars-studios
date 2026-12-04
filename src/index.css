@@ -30,6 +30,13 @@
   }
 }
 
+@layer utilities {
+  /* iPhone home-indicator clearance */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
 /* ---- Lenis smooth scroll (plan.md §5) ---- */
 html.lenis,
 html.lenis body {

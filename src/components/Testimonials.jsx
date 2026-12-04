@@ -42,7 +42,7 @@ export default function Testimonials() {
           <span className="text-label-sm-mobile font-semibold uppercase tracking-wider text-accent-primary md:text-label-sm">
             Client Stories
           </span>
-          <h2 className="mt-1 max-w-[22ch] font-display text-headline-lg-mobile font-bold text-ink-primary md:text-headline-lg">
+          <h2 className="mt-1 max-w-[22ch] font-display text-headline-lg-mobile font-bold text-balance text-ink-primary md:text-headline-lg">
             Patna Institutes &amp; Educators Trust ARS Studios
           </h2>
           <p className="mt-1 text-body-base text-ink-secondary">

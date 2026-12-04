@@ -210,7 +210,7 @@ export default function Pricing() {
           <span className="text-label-sm-mobile font-semibold uppercase tracking-wider text-accent-primary md:text-label-sm">
             No Surprises
           </span>
-          <h2 className="mt-1 max-w-[20ch] font-display text-headline-lg-mobile font-bold text-ink-primary md:text-headline-lg">
+          <h2 className="mt-1 max-w-[20ch] font-display text-headline-lg-mobile font-bold text-balance text-ink-primary md:text-headline-lg">
             Seedha Pricing, Koi Hidden Charges Nahi
           </h2>
           <p className="mt-1 text-body-base text-ink-secondary">
@@ -230,7 +230,7 @@ export default function Pricing() {
               role="tab"
               aria-selected={tab === 'onetime'}
               onClick={() => setTab('onetime')}
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-label-sm-mobile font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary md:text-label-sm ${
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-label-sm-mobile font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary md:text-label-sm ${
                 tab === 'onetime'
                   ? 'bg-ink-primary text-on-primary shadow-sm'
                   : 'text-ink-muted hover:text-ink-primary'
@@ -243,7 +243,7 @@ export default function Pricing() {
               role="tab"
               aria-selected={tab === 'monthly'}
               onClick={() => setTab('monthly')}
-              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-label-sm-mobile font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary md:text-label-sm ${
+              className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-label-sm-mobile font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary md:text-label-sm ${
                 tab === 'monthly'
                   ? 'bg-ink-primary text-on-primary shadow-sm'
                   : 'text-ink-muted hover:text-ink-primary'

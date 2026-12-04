@@ -103,7 +103,7 @@ export default function ProcessAndFAQ() {
           <span className="text-label-sm-mobile font-semibold uppercase tracking-wider text-accent-primary md:text-label-sm">
             Simple Flow
           </span>
-          <h2 className="mt-1 font-display text-headline-lg-mobile font-bold text-ink-primary md:text-headline-lg">
+          <h2 className="mt-1 font-display text-headline-lg-mobile font-bold text-balance text-ink-primary md:text-headline-lg">
             3-Step Process
           </h2>
           <p className="mt-1 text-body-base text-ink-secondary">
@@ -129,7 +129,7 @@ export default function ProcessAndFAQ() {
 
         {/* FAQ accordion */}
         <div className="mt-space-xl">
-          <h2 className="mb-space-md font-display text-headline-lg-mobile font-bold text-ink-primary md:text-headline-lg">
+          <h2 className="mb-space-md font-display text-headline-lg-mobile font-bold text-balance text-ink-primary md:text-headline-lg">
             Frequently Asked Questions
           </h2>
           <div className="border-t border-hairline">

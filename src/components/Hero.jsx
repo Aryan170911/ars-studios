@@ -47,7 +47,7 @@ export default function Hero() {
       {/* Masked line reveal */}
       <h1
         ref={headlineRef}
-        className="mt-space-sm max-w-[18ch] font-display text-display-mobile font-extrabold tracking-tight text-ink-primary md:max-w-[15ch] md:text-display"
+        className="mt-space-sm max-w-[18ch] font-display text-display-mobile font-extrabold tracking-tight text-balance text-ink-primary md:max-w-[15ch] md:text-display"
       >
         {words.map((word, i) => (
           <span
