@@ -39,8 +39,8 @@ export default function Process() {
 
         <div className="grid gap-space-sm md:grid-cols-3 md:gap-gutter">
           {STEPS.map((s) => (
-            <div key={s.num} className="flex items-start gap-space-sm rounded-xl bg-bg-surface p-space-md">
-              <span className="font-display text-headline-lg font-bold leading-none text-accent-primary">
+            <div key={s.num} className="flex items-start gap-space-sm rounded-lg border border-hairline bg-bg-main p-space-md">
+              <span className="font-display text-headline-lg font-bold leading-none text-accent-red">
                 {s.num}
               </span>
               <div>

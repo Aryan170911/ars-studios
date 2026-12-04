@@ -10,11 +10,11 @@ export default function Footer() {
     <footer className="bg-ink-primary text-on-primary">
       <div ref={revealRef} className="container-x py-space-xl md:py-space-2xl">
         <div className="flex flex-col gap-space-md">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-primary text-on-primary">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-bg-main text-ink-primary">
             <Icon name="rocket" className="h-7 w-7" />
           </span>
 
-          <h2 className="max-w-[16ch] font-display text-display-mobile font-bold leading-tight tracking-tight text-balance text-on-primary md:text-headline-lg">
+          <h2 className="max-w-[16ch] font-display text-display-mobile font-bold leading-[1.05] tracking-tight text-balance text-on-primary md:text-display">
             Let's Talk — Apne Business ka Free Demo Banwaiye
           </h2>
 
@@ -28,7 +28,7 @@ export default function Footer() {
               href={wa(MSG.footer)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cta-whatsapp px-6 text-label-md font-semibold text-on-primary shadow-[0_4px_16px_rgba(21,128,61,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cta-whatsapp-hover hover:shadow-[0_8px_20px_rgba(21,128,61,0.35)] active:scale-[0.99] sm:w-auto"
+              className="inline-flex h-12 min-h-12 w-full items-center justify-center gap-2 rounded-full bg-bg-main px-6 text-label-md font-semibold text-ink-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-200 active:scale-[0.99] sm:w-auto"
             >
               <Icon name="chat" className="h-5 w-5" />
               Chat on WhatsApp Now
@@ -52,7 +52,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-slate-700/50 pt-space-md">
+          <div className="flex flex-col gap-2 border-t border-white/10 pt-space-md">
             <span className="text-label-sm-mobile font-semibold uppercase tracking-widest text-inverse-primary md:text-label-sm">
               ARS Studios • Khemnichak, Patna, Bihar
             </span>
@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom strip */}
-        <div className="mt-space-xl flex flex-col gap-space-sm border-t border-slate-700/50 pb-safe pt-space-md sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-space-xl flex flex-col gap-space-sm border-t border-white/10 pb-safe pt-space-md sm:flex-row sm:items-center sm:justify-between">
           <span className="font-display text-headline-md-mobile text-bg-main">ARS Studios</span>
           <p className="max-w-[46ch] text-label-sm text-secondary-fixed-dim">
             Crafting authoritative digital products and conversion architectures with calm

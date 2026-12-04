@@ -31,7 +31,7 @@ const TESTIMONIALS = [
   },
 ];
 
-/** Client stories — hairline-framed cards with amber-free teal outcome pills. */
+/** Client stories — hairline-framed flat cards with soft-gray outcome pills. */
 export default function Testimonials() {
   const revealRef = useReveal();
 
@@ -54,11 +54,11 @@ export default function Testimonials() {
           {TESTIMONIALS.map((t) => (
             <figure
               key={t.name}
-              className="flex min-w-0 flex-col justify-between rounded-2xl border border-hairline bg-bg-surface p-space-md shadow-sm"
+              className="flex min-w-0 flex-col justify-between rounded-2xl border border-hairline bg-bg-surface p-space-md"
             >
               <div>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2 gap-y-1.5">
-                  <div className="flex items-center gap-1 text-badge-amber-text" aria-label="5 out of 5 stars">
+                  <div className="flex items-center gap-1 text-accent-red" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((n) => (
                       <Icon key={n} name="star" className="h-[18px] w-[18px]" />
                     ))}

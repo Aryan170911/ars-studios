@@ -29,9 +29,8 @@ const PROJECTS = [
 ];
 
 /**
- * Big editorial sample demos — plan.md §3 Section 4.
- * 2-col asymmetric showcase on desktop (first frame spans wider), 16:10 frames
- * with a 1.03 hover zoom inside rounded-2xl overflow-hidden containers.
+ * Editorial sample demos — Clay-style: images sit directly on the page with
+ * minimal chrome (no card border/shadow), hairline tag pills, tight radius.
  */
 export default function SampleWork() {
   const revealRef = useReveal();
@@ -57,24 +56,24 @@ export default function SampleWork() {
               key={p.title}
               className={
                 i === 0
-                  ? 'min-w-0 rounded-2xl border border-hairline bg-bg-surface p-space-md shadow-sm md:col-span-2 md:flex md:gap-gutter md:p-space-lg'
-                  : 'min-w-0 rounded-2xl border border-hairline bg-bg-surface p-space-md shadow-sm'
+                  ? 'min-w-0 md:col-span-2 md:flex md:gap-gutter'
+                  : 'min-w-0'
               }
             >
               <div
                 className={
                   i === 0
-                    ? 'relative mb-3 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl bg-ink-primary md:mb-0 md:aspect-[16/10] md:w-1/2'
-                    : 'relative mb-3 aspect-[16/10] w-full overflow-hidden rounded-xl bg-ink-primary'
+                    ? 'relative mb-3 aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg bg-ink-primary md:mb-0 md:aspect-[16/10] md:w-1/2'
+                    : 'relative mb-3 aspect-[16/10] w-full overflow-hidden rounded-lg bg-ink-primary'
                 }
               >
                 <img
                   src={p.img}
                   alt={p.alt}
                   loading={i === 0 ? 'eager' : 'lazy'}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:scale-[1.03]"
                 />
-                <span className="absolute right-2.5 top-2.5 rounded-full bg-bg-main/90 px-2.5 py-1 text-[11px] font-semibold text-ink-primary shadow-sm backdrop-blur-md">
+                <span className="absolute right-2.5 top-2.5 rounded-full bg-bg-main/90 px-2.5 py-1 text-[11px] font-semibold text-ink-primary backdrop-blur-md">
                   {p.locality}
                 </span>
               </div>
@@ -88,7 +87,7 @@ export default function SampleWork() {
                   {p.tags.map((t) => (
                     <span
                       key={t}
-                      className="whitespace-nowrap rounded-full border border-hairline bg-bg-main px-2.5 py-1 text-[11px] font-medium text-ink-secondary shadow-sm"
+                      className="whitespace-nowrap rounded-full border border-hairline px-2.5 py-1 text-[11px] font-medium text-ink-secondary"
                     >
                       {t}
                     </span>

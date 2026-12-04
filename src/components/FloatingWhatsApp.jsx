@@ -31,7 +31,7 @@ export default function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Direct WhatsApp consultation"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-cta-whatsapp text-on-primary shadow-[0_4px_16px_rgba(21,128,61,0.35)] transition-transform duration-200 active:scale-95"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-cta-whatsapp text-on-primary transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
       >
         <Icon name="chat" className="h-6 w-6" />
       </a>

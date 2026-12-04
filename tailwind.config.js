@@ -1,76 +1,115 @@
-/** Design tokens extracted verbatim from the Stitch export (code.html) */
+/**
+ * Design tokens — restyled to clay.global's design language (REA analysis):
+ * neutral gray scale (#f3f4f6 → #171921), near-black ink, Clay red #cf3723
+ * accents, hero band #efedf0, hairline #e6e8eb, radii 0–10px + pill CTAs,
+ * headline tracking down to -0.04em. UniversalSans is proprietary — Archivo
+ * (grotesque, tall x-height) stands in for it, Inter kept for body.
+ */
 module.exports = {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  content: [
+    "./index.html",
+    "./services.html",
+    "./work.html",
+    "./pricing.html",
+    "./faq.html",
+    "./src/**/*.{js,jsx}",
+  ],
   darkMode: "class",
   theme: {
   "extend": {
     "colors": {
-      "on-surface-variant": "#3e4947",
-      "on-error-container": "#93000a",
-      "secondary": "#565e74",
-      "on-secondary-fixed-variant": "#3f465c",
-      "primary-container": "#0f766e",
-      "background": "#f8f9ff",
-      "primary-fixed-dim": "#80d5cb",
-      "secondary-fixed": "#dae2fd",
-      "tertiary-container": "#087a38",
-      "accent-hover": "#115E59",
-      "on-primary-fixed-variant": "#00504a",
-      "surface-container-highest": "#d5e3fd",
-      "badge-amber-text": "#92400E",
-      "surface-container-high": "#dde9ff",
-      "inverse-on-surface": "#ebf1ff",
-      "surface-variant": "#d5e3fd",
-      "primary-fixed": "#9cf2e8",
+      "hero": "#efedf0",
+      "on-surface-variant": "#4e5361",
+      "on-error-container": "#ffffff",
+      "secondary": "#666c7a",
+      "on-secondary-fixed-variant": "#4e5361",
+      "primary-container": "#171921",
+      "background": "#ffffff",
+      "primary-fixed-dim": "#b2b8c2",
+      "secondary-fixed": "#e6e8eb",
+      "tertiary-container": "#353945",
+      "accent-hover": "#cf3723",
+      "accent-red": "#cf3723",
+      "on-primary-fixed-variant": "#ffffff",
+      "surface-container-highest": "#e6e8eb",
+      "badge-amber-text": "#ffffff",
+      "surface-container-high": "#e6e8eb",
+      "inverse-on-surface": "#171921",
+      "surface-variant": "#f3f4f6",
+      "primary-fixed": "#cbd0d6",
       "cta-whatsapp-hover": "#166534",
-      "hairline": "#E2E8F0",
-      "surface-dim": "#ccdbf4",
-      "surface-tint": "#006a63",
-      "surface-container": "#e6eeff",
-      "on-secondary-container": "#5c647a",
-      "secondary-fixed-dim": "#bec6e0",
-      "on-surface": "#0d1c2f",
+      "hairline": "#e6e8eb",
+      "surface-dim": "#e6e8eb",
+      "surface-tint": "#171921",
+      "surface-container": "#f3f4f6",
+      "on-secondary-container": "#4e5361",
+      "secondary-fixed-dim": "#b2b8c2",
+      "on-surface": "#171921",
       "surface-container-lowest": "#ffffff",
       "on-tertiary": "#ffffff",
-      "on-secondary-fixed": "#131b2e",
-      "on-tertiary-fixed": "#00210a",
-      "ink-primary": "#0F172A",
-      "badge-amber-bg": "#FEF3C7",
-      "outline": "#6e7977",
+      "on-secondary-fixed": "#171921",
+      "on-tertiary-fixed": "#ffffff",
+      "ink-primary": "#171921",
+      "badge-amber-bg": "#cf3723",
+      "outline": "#7f8694",
       "cta-whatsapp": "#15803D",
       "bg-main": "#FFFFFF",
-      "accent-primary": "#0F766E",
-      "outline-variant": "#bdc9c6",
-      "accent-soft-bg": "#CCFBF1",
-      "error": "#ba1a1a",
-      "surface-bright": "#f8f9ff",
-      "on-tertiary-container": "#a3ffb2",
+      "accent-primary": "#171921",
+      "outline-variant": "#cbd0d6",
+      "accent-soft-bg": "#efedf0",
+      "error": "#cf3723",
+      "surface-bright": "#ffffff",
+      "on-tertiary-container": "#171921",
       "on-secondary": "#ffffff",
-      "secondary-container": "#dae2fd",
-      "inverse-surface": "#233144",
-      "on-tertiary-fixed-variant": "#005323",
-      "tertiary": "#005f29",
-      "tertiary-fixed": "#95f8a7",
-      "on-background": "#0d1c2f",
-      "ink-secondary": "#334155",
-      "primary": "#005c55",
-      "ink-muted": "#475569",
+      "secondary-container": "#e6e8eb",
+      "inverse-surface": "#353945",
+      "on-tertiary-fixed-variant": "#ffffff",
+      "tertiary": "#171921",
+      "tertiary-fixed": "#e6e8eb",
+      "on-background": "#171921",
+      "ink-secondary": "#4e5361",
+      "primary": "#171921",
+      "ink-muted": "#666c7a",
       "on-error": "#ffffff",
-      "surface": "#f8f9ff",
-      "bg-surface": "#F8FAFC",
-      "error-container": "#ffdad6",
-      "on-primary-fixed": "#00201d",
+      "surface": "#f3f4f6",
+      "bg-surface": "#f3f4f6",
+      "error-container": "#cf3723",
+      "on-primary-fixed": "#ffffff",
       "on-primary": "#ffffff",
-      "surface-container-low": "#eff4ff",
-      "inverse-primary": "#80d5cb",
-      "on-primary-container": "#a3faef",
-      "tertiary-fixed-dim": "#79db8d"
+      "surface-container-low": "#f3f4f6",
+      "inverse-primary": "#989fab",
+      "on-primary-container": "#171921",
+      "tertiary-fixed-dim": "#cbd0d6",
+      /* Clay's gray scale mapped onto the default `slate` ramp so the
+         footer/preview-card slate-* utilities pick up Clay neutrals. */
+      "slate": {
+        "50": "#f3f4f6",
+        "100": "#e6e8eb",
+        "200": "#cbd0d6",
+        "300": "#b2b8c2",
+        "400": "#989fab",
+        "500": "#7f8694",
+        "600": "#666c7a",
+        "700": "#4e5361",
+        "800": "#353945",
+        "900": "#252833",
+        "950": "#171921"
+      }
     },
     "borderRadius": {
       "DEFAULT": "0.25rem",
-      "lg": "0.5rem",
-      "xl": "0.75rem",
+      "lg": "0.375rem",
+      "xl": "0.5rem",
+      "2xl": "0.625rem",
       "full": "9999px"
+    },
+    "letterSpacing": {
+      "tight": "-0.04em",
+      "tighter": "-0.05em"
+    },
+    "transitionTimingFunction": {
+      /* Clay's --ease-out: cubic-bezier(0.19,1,0.22,1) */
+      "ease-out": "cubic-bezier(0.19,1,0.22,1)"
     },
     "spacing": {
       "gutter-mobile": "1rem",
@@ -87,43 +126,69 @@ module.exports = {
     },
     "fontFamily": {
       "body-base": [
-        "Inter"
+        "Inter",
+        "Arial",
+        "sans-serif"
       ],
       "display-mobile": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "headline-md-mobile": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "label-sm-mobile": [
-        "Inter"
+        "Inter",
+        "Arial",
+        "sans-serif"
       ],
       "body-lg": [
-        "Inter"
+        "Inter",
+        "Arial",
+        "sans-serif"
       ],
       "headline-lg": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "display": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "numeral-display": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "headline-lg-mobile": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "numeral-display-mobile": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "headline-md": [
-        "Outfit"
+        "Archivo",
+        "Arial",
+        "sans-serif"
       ],
       "label-md": [
-        "Inter"
+        "Inter",
+        "Arial",
+        "sans-serif"
       ],
       "label-sm": [
-        "Inter"
+        "Inter",
+        "Arial",
+        "sans-serif"
       ]
     },
     "fontSize": {
@@ -131,14 +196,14 @@ module.exports = {
         "16px",
         {
           "lineHeight": "1.6",
-          "fontWeight": "400"
+          "fontWeight": "500"
         }
       ],
       "display-mobile": [
         "34px",
         {
-          "lineHeight": "1.12",
-          "letterSpacing": "-0.02em",
+          "lineHeight": "1.1",
+          "letterSpacing": "-0.04em",
           "fontWeight": "800"
         }
       ],
@@ -146,6 +211,7 @@ module.exports = {
         "18px",
         {
           "lineHeight": "1.3",
+          "letterSpacing": "-0.01em",
           "fontWeight": "600"
         }
       ],
@@ -160,37 +226,38 @@ module.exports = {
         "18px",
         {
           "lineHeight": "1.6",
-          "fontWeight": "400"
+          "fontWeight": "500"
         }
       ],
       "headline-lg": [
-        "40px",
+        "44px",
         {
-          "lineHeight": "1.15",
-          "letterSpacing": "-0.02em",
+          "lineHeight": "1.12",
+          "letterSpacing": "-0.03em",
           "fontWeight": "700"
         }
       ],
       "display": [
-        "64px",
+        "72px",
         {
-          "lineHeight": "1.08",
-          "letterSpacing": "-0.025em",
+          "lineHeight": "1.05",
+          "letterSpacing": "-0.04em",
           "fontWeight": "800"
         }
       ],
       "numeral-display": [
-        "36px",
+        "40px",
         {
           "lineHeight": "1.0",
+          "letterSpacing": "-0.03em",
           "fontWeight": "800"
         }
       ],
       "headline-lg-mobile": [
-        "26px",
+        "28px",
         {
-          "lineHeight": "1.2",
-          "letterSpacing": "-0.015em",
+          "lineHeight": "1.18",
+          "letterSpacing": "-0.025em",
           "fontWeight": "700"
         }
       ],
@@ -198,6 +265,7 @@ module.exports = {
         "30px",
         {
           "lineHeight": "1.0",
+          "letterSpacing": "-0.03em",
           "fontWeight": "800"
         }
       ],
@@ -205,7 +273,7 @@ module.exports = {
         "22px",
         {
           "lineHeight": "1.3",
-          "letterSpacing": "-0.01em",
+          "letterSpacing": "-0.015em",
           "fontWeight": "700"
         }
       ],

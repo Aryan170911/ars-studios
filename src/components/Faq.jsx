@@ -46,7 +46,7 @@ function FaqItem({ item, open, onToggle, id }) {
           <Icon
             name="plus"
             className={`h-6 w-6 shrink-0 transition-transform duration-300 ease-out ${
-              open ? 'rotate-45 text-accent-primary' : 'text-accent-primary'
+              open ? 'rotate-45 text-accent-red' : 'text-ink-muted'
             }`}
           />
         </button>

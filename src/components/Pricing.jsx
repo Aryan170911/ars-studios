@@ -114,21 +114,20 @@ const MONTHLY = [
 
 const CTA_CLASSES = {
   soft: 'bg-accent-soft-bg text-accent-primary hover:bg-accent-primary hover:text-on-primary',
-  solid:
-    'bg-accent-primary text-on-primary shadow-[0_4px_14px_rgba(15,118,110,0.3)] hover:bg-accent-hover',
+  solid: 'bg-accent-primary text-on-primary hover:bg-accent-hover',
   neutral: 'bg-surface-container text-ink-primary hover:bg-surface-container-high',
 };
 
 function PlanCard({ plan }) {
   return (
     <div
-      className={`relative flex min-h-[380px] min-w-0 flex-col justify-between rounded-2xl bg-bg-main p-space-lg shadow-sm ${
+      className={`relative flex min-h-[380px] min-w-0 flex-col justify-between rounded-2xl bg-bg-main p-space-lg ${
         plan.featured ? 'border-2 border-accent-primary' : 'border border-hairline'
       }`}
     >
       {plan.flag && (
         <div className="absolute -top-3 left-6">
-          <span className="rounded-full bg-badge-amber-bg px-3 py-1 text-label-sm-mobile font-semibold text-badge-amber-text shadow-sm">
+          <span className="rounded-full bg-badge-amber-bg px-3 py-1 text-label-sm-mobile font-semibold text-badge-amber-text">
             {plan.flag}
           </span>
         </div>
@@ -223,7 +222,7 @@ export default function Pricing() {
           <div
             role="tablist"
             aria-label="Pricing plan type"
-            className="inline-flex rounded-full border border-hairline bg-surface-container p-1 shadow-sm"
+            className="inline-flex rounded-full border border-hairline bg-surface-container p-1"
           >
             <button
               type="button"
@@ -232,7 +231,7 @@ export default function Pricing() {
               onClick={() => setTab('onetime')}
               className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-label-sm-mobile font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary md:text-label-sm ${
                 tab === 'onetime'
-                  ? 'bg-ink-primary text-on-primary shadow-sm'
+                  ? 'bg-ink-primary text-on-primary'
                   : 'text-ink-muted hover:text-ink-primary'
               }`}
             >
@@ -245,7 +244,7 @@ export default function Pricing() {
               onClick={() => setTab('monthly')}
               className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-label-sm-mobile font-semibold transition-all duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-primary md:text-label-sm ${
                 tab === 'monthly'
-                  ? 'bg-ink-primary text-on-primary shadow-sm'
+                  ? 'bg-ink-primary text-on-primary'
                   : 'text-ink-muted hover:text-ink-primary'
               }`}
             >

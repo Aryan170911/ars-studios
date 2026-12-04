@@ -63,7 +63,7 @@ export default function Navbar({ page = 'home' }) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-bg-main/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-hairline bg-bg-main/90 backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <a
           href="./index.html"
@@ -104,7 +104,7 @@ export default function Navbar({ page = 'home' }) {
             href={wa(MSG.nav)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-cta-whatsapp px-4 text-label-sm font-semibold text-on-primary shadow-[0_2px_8px_rgba(21,128,61,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cta-whatsapp-hover hover:shadow-[0_8px_16px_rgba(21,128,61,0.2)] active:scale-[0.98] md:h-11 md:text-label-md"
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-ink-primary px-4 text-label-sm font-semibold text-on-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-black active:scale-[0.98] md:h-11 md:text-label-md"
           >
             <Icon name="chat" className="h-4 w-4" />
             <span>
@@ -157,7 +157,7 @@ export default function Navbar({ page = 'home' }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="my-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-cta-whatsapp text-label-md font-semibold text-on-primary shadow-[0_2px_8px_rgba(21,128,61,0.25)] transition-all duration-200 active:scale-[0.99]"
+              className="my-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink-primary text-label-md font-semibold text-on-primary transition-all duration-200 hover:bg-black active:scale-[0.99]"
             >
               <Icon name="chat" className="h-5 w-5" />
               Chat on WhatsApp

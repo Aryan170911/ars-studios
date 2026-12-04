@@ -33,8 +33,9 @@ export default function Hero() {
   const words = HEADLINE.split(' ');
 
   return (
-    <section id="top" className="container-x flex flex-col pb-space-xl pt-space-xl md:pt-space-2xl">
-      {/* Micro-line: exactly one amber badge in this viewport (design.md rule) */}
+    <section id="top" className="bg-hero">
+      <div className="container-x flex flex-col pb-space-xl pt-space-xl md:pt-space-2xl">
+      {/* Micro-line: exactly one badge in this viewport (design.md rule) */}
       <div className="flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center rounded-full bg-badge-amber-bg px-3 py-1 text-label-sm-mobile font-semibold text-badge-amber-text md:text-label-sm">
           Starting @ ₹2,500
@@ -70,7 +71,7 @@ export default function Hero() {
           href={wa(MSG.hero)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-12 min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cta-whatsapp px-6 text-label-md font-semibold text-on-primary shadow-[0_4px_16px_rgba(21,128,61,0.25)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cta-whatsapp-hover hover:shadow-[0_8px_16px_rgba(21,128,61,0.2)] active:scale-[0.99] sm:w-auto"
+          className="inline-flex h-12 min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink-primary px-6 text-label-md font-semibold text-on-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-black active:scale-[0.99] sm:w-auto"
         >
           <Icon name="chat" className="h-5 w-5" />
           Get Free Demo on WhatsApp
@@ -91,12 +92,12 @@ export default function Hero() {
         </a>
       </div>
 
-      {/* Full-width 16:9 showcase strip (plan.md §3 Section 2) */}
-      <div className="mt-space-lg rounded-2xl border border-hairline bg-bg-surface p-2.5 shadow-sm">
-        <div className="relative flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-xl bg-ink-primary p-4 text-on-primary md:p-6">
+      {/* Full-width 16:9 showcase strip — dark card sits directly on the band */}
+      <div className="mt-space-lg">
+        <div className="relative flex aspect-[16/9] flex-col justify-between overflow-hidden rounded-lg bg-ink-primary p-4 text-on-primary md:p-6">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400" />
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-white" />
               <span className="text-label-sm-mobile font-semibold uppercase tracking-wider text-inverse-primary md:text-label-sm">
                 Patna Live Preview
               </span>
@@ -107,7 +108,7 @@ export default function Hero() {
           </div>
 
           <div>
-            <span className="mb-1 block text-[11px] font-medium uppercase tracking-widest text-emerald-300">
+            <span className="mb-1 block text-[11px] font-medium uppercase tracking-widest text-white/70">
               Shiksha Academy • Bazar Samiti
             </span>
             <p className="max-w-[24ch] font-display text-headline-md-mobile font-bold leading-tight text-on-primary md:text-headline-lg">
@@ -124,6 +125,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
