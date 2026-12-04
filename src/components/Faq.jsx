@@ -2,24 +2,6 @@ import { useState } from 'react';
 import Icon from './Icon.jsx';
 import { useReveal } from '../motion.js';
 
-const STEPS = [
-  {
-    num: '01',
-    title: 'Free Mobile Preview',
-    body: 'Share your logo, photos, and services on WhatsApp. We draft your site within 24 hours.',
-  },
-  {
-    num: '02',
-    title: '48-Hour Customization',
-    body: 'We polish content, configure direct WhatsApp links, and sync Google Business Profile.',
-  },
-  {
-    num: '03',
-    title: 'Launch & Pay via UPI',
-    body: 'Your site goes live under your own domain name. You pay only after seeing it work live.',
-  },
-];
-
 const FAQS = [
   {
     q: 'Kya har mahine hosting ka paisa dena padega?',
@@ -87,62 +69,27 @@ function FaqItem({ item, open, onToggle, id }) {
   );
 }
 
-/**
- * Zero-risk 3-step process + Clay-style hairline FAQ accordion —
- * plan.md §3 Section 6. Keyboard accessible, single-open rhythm.
- */
-export default function ProcessAndFAQ() {
+/** Clay-style hairline FAQ accordion — plan.md §3 Section 6. Keyboard accessible. */
+export default function Faq() {
   const [openId, setOpenId] = useState(0);
   const revealRef = useReveal();
 
   return (
     <section id="faq" className="scroll-mt-20 bg-bg-main">
       <div ref={revealRef} className="container-x py-space-xl md:py-space-3xl">
-        {/* 3-step strip */}
-        <div className="mb-space-md">
-          <span className="text-label-sm-mobile font-semibold uppercase tracking-wider text-accent-primary md:text-label-sm">
-            Simple Flow
-          </span>
-          <h2 className="mt-1 font-display text-headline-lg-mobile font-bold text-balance text-ink-primary md:text-headline-lg">
-            3-Step Process
-          </h2>
-          <p className="mt-1 text-body-base text-ink-secondary">
-            Pehle live site dekhiye, phir pay kijiye.
-          </p>
-        </div>
-
-        <div className="grid gap-space-sm md:grid-cols-3 md:gap-gutter">
-          {STEPS.map((s) => (
-            <div key={s.num} className="flex items-start gap-space-sm rounded-xl bg-bg-surface p-space-md">
-              <span className="font-display text-headline-lg font-bold leading-none text-accent-primary">
-                {s.num}
-              </span>
-              <div>
-                <h3 className="font-display text-headline-md-mobile font-bold text-ink-primary md:text-headline-md">
-                  {s.title}
-                </h3>
-                <p className="mt-0.5 text-body-base text-ink-secondary">{s.body}</p>
-              </div>
-            </div>
+        <h2 className="mb-space-md font-display text-headline-lg-mobile font-bold text-balance text-ink-primary md:text-headline-lg">
+          Frequently Asked Questions
+        </h2>
+        <div className="border-t border-hairline">
+          {FAQS.map((item, i) => (
+            <FaqItem
+              key={item.q}
+              id={`faq-${i}`}
+              item={item}
+              open={openId === i}
+              onToggle={() => setOpenId(openId === i ? -1 : i)}
+            />
           ))}
-        </div>
-
-        {/* FAQ accordion */}
-        <div className="mt-space-xl">
-          <h2 className="mb-space-md font-display text-headline-lg-mobile font-bold text-balance text-ink-primary md:text-headline-lg">
-            Frequently Asked Questions
-          </h2>
-          <div className="border-t border-hairline">
-            {FAQS.map((item, i) => (
-              <FaqItem
-                key={item.q}
-                id={`faq-${i}`}
-                item={item}
-                open={openId === i}
-                onToggle={() => setOpenId(openId === i ? -1 : i)}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </section>

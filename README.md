@@ -3,9 +3,24 @@
 Production website for **ARS Studios**, a digital studio in Patna (mobile-first
 websites, Google Business Profile setup, WhatsApp lead systems, reels editing).
 
+## Pages (static MPA)
+
+| File | Route | Contents |
+| --- | --- | --- |
+| `index.html` | `/` | Hero → Capabilities → Sample Work |
+| `services.html` | `/services.html` | Services overview + 3-step process |
+| `work.html` | `/work.html` | Sample work + client testimonials |
+| `pricing.html` | `/pricing.html` | One-time vs monthly plans |
+| `faq.html` | `/faq.html` | FAQ accordion |
+
+Each HTML entry sets `<body data-page="…">`; `src/main.jsx` passes it to
+`App`, which renders the matching `src/pages/*` component inside the shared
+navbar/footer shell. `public/` also ships `sitemap.xml`, `robots.txt`, and a
+self-contained `404.html`.
+
 ## Stack
 
-- **Vite + React 19** — build tooling and UI
+- **Vite + React 19** — build tooling and UI (multi-page via `rollupOptions.input`)
 - **Tailwind CSS 3** — design tokens extracted verbatim from the Google Stitch
   design export (`tailwind.config.js`: 60 colors, custom type/spacing scale)
 - **GSAP + ScrollTrigger** — hero masked line reveal, section reveals

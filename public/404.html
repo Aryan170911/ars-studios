@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>Page Not Found — ARS Studios</title>
+    <meta name="robots" content="noindex" />
+    <!--
+      Self-contained 404 (no build-processed assets, so it renders at any
+      depth on any host). The home link is computed at runtime so it works
+      both on the GH Pages project subpath and a root deployment.
+    -->
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        padding: 2rem 1.25rem;
+        background: #ffffff;
+        color: #0f172a;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: clamp(34px, 8vw, 64px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+      }
+      p { max-width: 46ch; font-size: 16px; line-height: 1.6; color: #475569; }
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 48px;
+        padding: 0 1.5rem;
+        border-radius: 999px;
+        background: #0f766e;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      a:hover { background: #0d9488; }
+      .contact { font-size: 13px; color: #64748b; }
+      .contact a { min-height: 0; padding: 0; background: none; color: #0f766e; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <span class="badge">404</span>
+    <h1>Yeh Page Nahi Mila</h1>
+    <p>
+      Link galat ho sakta hai ya page hata diya gaya ho. Home par jaake ARS
+      Studios ki services, work, aur pricing dekh sakte hain.
+    </p>
+    <a id="home" href="/">Go to Homepage →</a>
+    <p class="contact">
+      Seedha baat kariye:
+      <a href="https://wa.me/917091241322?text=Namaste%20ARS%20Studios%2C%20mujhe%20free%20demo%20ke%20liye%20baat%20karni%20hai" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      · <a href="mailto:aryankumar.170911@gmail.com">aryankumar.170911@gmail.com</a>
+    </p>
+    <script>
+      // GH Pages project site: /repo/... → root is /repo/. Root deploy → /.
+      (function () {
+        var seg = location.pathname.split("/").filter(Boolean);
+        var root =
+          location.hostname.endsWith(".github.io") && seg.length >= 2
+            ? "/" + seg[0] + "/"
+            : "/";
+        document.getElementById("home").href = root;
+      })();
+    </script>
+  </body>
+</html>

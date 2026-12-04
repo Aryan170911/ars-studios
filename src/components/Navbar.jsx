@@ -4,32 +4,32 @@ import { scrollToTarget } from '../motion.js';
 import { wa, MSG, asset } from '../site.js';
 
 const LINKS = [
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'FAQ', href: '#faq' },
+  { key: 'services', label: 'Services', href: './services.html' },
+  { key: 'work', label: 'Work', href: './work.html' },
+  { key: 'pricing', label: 'Pricing', href: './pricing.html' },
+  { key: 'faq', label: 'FAQ', href: './faq.html' },
 ];
 
 /**
- * Sticky navbar — plan.md §3 Section 1.
- * Mobile: logo + WhatsApp CTA + hamburger opening a dropdown sheet animated
- * with the same grid-rows 0fr → 1fr trick as the FAQ accordion.
+ * Sticky navbar — plan.md §3 Section 1, now multi-page.
+ * Real page links (MPA) with aria-current active states; the logo returns
+ * home. Clicking the link you're already on scrolls to top instead of
+ * reloading. Mobile: dropdown sheet animated with the grid-rows 0fr → 1fr
+ * trick from the FAQ accordion.
  */
-export default function Navbar() {
+export default function Navbar({ page = 'home' }) {
   const [open, setOpen] = useState(false);
 
-  const go = (e, href) => {
-    e.preventDefault();
-    document.body.style.overflow = ''; // unlock before scrolling
-    const wasOpen = open;
-    setOpen(false);
-    // While the sheet is collapsing, the sticky header still occupies layout
-    // space, so offsetTop is stale — wait for the 300ms transition to finish.
-    if (wasOpen) {
-      setTimeout(() => scrollToTarget(href), 330);
-    } else {
-      scrollToTarget(href);
+  const go = (e, href, key) => {
+    const samePage = key === page || (href === './index.html' && page === 'home');
+    if (samePage) {
+      // Already here — close the sheet and scroll up instead of reloading.
+      e.preventDefault();
+      document.body.style.overflow = ''; // unlock before scrolling
+      setOpen(false);
+      scrollToTarget('#top');
     }
+    // Otherwise let the browser navigate (full page load).
   };
 
   // Close on ESC / outside tap, lock background scroll while open.
@@ -66,8 +66,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-hairline bg-bg-main/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <a
-          href="#top"
-          onClick={(e) => go(e, '#top')}
+          href="./index.html"
+          onClick={(e) => go(e, './index.html', 'home')}
           aria-label="ARS Studios — home"
           className="shrink-0"
         >
@@ -86,8 +86,11 @@ export default function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  onClick={(e) => go(e, l.href)}
-                  className="text-label-md text-ink-muted transition-colors hover:text-accent-primary"
+                  onClick={(e) => go(e, l.href, l.key)}
+                  aria-current={page === l.key ? 'page' : undefined}
+                  className={`text-label-md transition-colors hover:text-accent-primary ${
+                    page === l.key ? 'font-semibold text-accent-primary' : 'text-ink-muted'
+                  }`}
                 >
                   {l.label}
                 </a>
@@ -137,8 +140,11 @@ export default function Navbar() {
                 <li key={l.href} className="border-b border-hairline">
                   <a
                     href={l.href}
-                    onClick={(e) => go(e, l.href)}
-                    className="flex min-h-12 items-center justify-between gap-3 text-label-md font-medium text-ink-primary transition-colors hover:text-accent-primary"
+                    onClick={(e) => go(e, l.href, l.key)}
+                    aria-current={page === l.key ? 'page' : undefined}
+                    className={`flex min-h-12 items-center justify-between gap-3 text-label-md font-medium transition-colors hover:text-accent-primary ${
+                      page === l.key ? 'text-accent-primary' : 'text-ink-primary'
+                    }`}
                   >
                     {l.label}
                     <Icon name="arrowRight" className="h-4 w-4 text-accent-primary" />
@@ -151,7 +157,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="my-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-cta-whatsapp text-label-md font-semibold text-on-primary shadow-[0_4px_16px_rgba(21,128,61,0.25)] transition-all duration-200 active:scale-[0.99]"
+              className="my-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-cta-whatsapp text-label-md font-semibold text-on-primary shadow-[0_2px_8px_rgba(21,128,61,0.25)] transition-all duration-200 active:scale-[0.99]"
             >
               <Icon name="chat" className="h-5 w-5" />
               Chat on WhatsApp
